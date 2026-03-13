@@ -1,0 +1,32 @@
+import mongoose from "mongoose";
+
+const teacherPositionSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+    },
+    code: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+    des: String,
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  { timestamps: true },
+);
+
+const TeacherPositionModel = mongoose.model(
+  "TeacherPosition",
+  teacherPositionSchema,
+  "teacher-positions",
+);
+export default TeacherPositionModel;
