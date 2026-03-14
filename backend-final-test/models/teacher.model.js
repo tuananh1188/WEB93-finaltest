@@ -26,7 +26,7 @@ const teacherSchema = new mongoose.Schema(
     endDate: {
       type: Date,
     },
-    teacherPositions: [
+    teacherPositionsId: [
       {
         type: mongoose.Schema.Types.ObjectId,
         ref: "TeacherPosition",
@@ -34,7 +34,7 @@ const teacherSchema = new mongoose.Schema(
     ],
     degrees: [
       {
-        type: {
+        typeDegrees: {
           type: String,
         },
         school: String,

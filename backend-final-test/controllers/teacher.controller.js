@@ -25,7 +25,7 @@ export const createTeacher = async (req, res) => {
       identity,
       dob,
       startDate,
-      teacherPositions,
+      teacherPositionsId,
       degrees,
     } = req.body;
     const existingUser = await UserModel.findOne({ email });
@@ -51,7 +51,7 @@ export const createTeacher = async (req, res) => {
       userId: savedUser._id,
       code,
       startDate,
-      teacherPositions,
+      teacherPositionsId,
       degrees,
     });
     const savedTeacher = await newTeacher.save({ session });
@@ -82,7 +82,7 @@ export const getTeachers = async (req, res) => {
     const teachers = await TeacherModel.find({ isDeleted: false })
       .populate("userId", "name email phoneNumber address")
       .populate({
-        path: "teacherPositions",
+        path: "teacherPositionsId",
         select: "name code",
         model: "TeacherPosition",
       })

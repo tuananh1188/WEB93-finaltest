@@ -4,6 +4,7 @@ import { Layout, Menu } from 'antd';
 import { UserOutlined, DeploymentUnitOutlined } from '@ant-design/icons';
 import TeacherList from './components/TeacherList';
 import PositionList from './components/PositionList';
+import TeacherCreate from './components/TeacherCreate';
 
 const { Header, Content, Sider } = Layout;
 
@@ -33,7 +34,7 @@ const App = () => {
             <Routes>
               <Route path="/" element={<TeacherList />} />
               <Route path="/positions" element={<PositionList />} />
-              <Route path="/teachers/create" element={<div>Trang Tạo Giáo Viên (Dùng Form antd như mẫu 2.2)</div>} />
+              <Route path="/teachers/create" element={<TeacherCreate/>} />
             </Routes>
           </Content>
         </Layout>

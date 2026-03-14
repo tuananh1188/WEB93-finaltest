@@ -14,7 +14,7 @@ const TeacherCreate = () => {
 
   // Lấy danh sách vị trí công tác để đổ vào Select
   useEffect(() => {
-    axios.get('http://localhost:8080/api/teacher-positions')
+    axios.get('http://localhost:8080/teacher-positions')
       .then(res => setPositions(res.data.data))
       .catch(() => message.error("Không thể tải danh sách vị trí"));
   }, []);
@@ -22,14 +22,19 @@ const TeacherCreate = () => {
   const onFinish = async (values) => {
     setLoading(true);
     try {
+      const cleanDegrees = (values.degrees || []).filter(
+      (d) => d.typeDegrees || d.school || d.major
+    );
       // Chuẩn hóa dữ liệu ngày tháng trước khi gửi lên Backend
       const submitData = {
         ...values,
+        degrees: cleanDegrees,
+        teacherPositionsId: values.teacherPositions,
         dob: values.dob ? values.dob.format('YYYY-MM-DD') : null,
         startDate: values.startDate ? values.startDate.format('YYYY-MM-DD') : null,
       };
 
-      await axios.post('http://localhost:8080/api/teachers', submitData);
+      await axios.post('http://localhost:8080/teachers', submitData);
       message.success("Tạo giáo viên thành công!");
       navigate('/'); // Quay về danh sách
     } catch (error) {
@@ -103,7 +108,7 @@ const TeacherCreate = () => {
             <>
               {fields.map(({ key, name, ...restField }) => (
                 <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
-                  <Form.Item {...restField} name={[name, 'type']} rules={[{ required: true, message: 'Bậc' }]}>
+                  <Form.Item {...restField} name={[name, 'typeDegrees']} rules={[{ required: true, message: 'Bậc' }]}>
                     <Input placeholder="Bậc (Thạc sĩ...)" />
                   </Form.Item>
                   <Form.Item {...restField} name={[name, 'school']} rules={[{ required: true, message: 'Trường' }]}>

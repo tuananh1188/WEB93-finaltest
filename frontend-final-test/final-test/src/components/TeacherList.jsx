@@ -10,7 +10,8 @@ const TeacherList = () => {
 
   const fetchTeachers = async (page = 1) => {
     setLoading(true);
-    const res = await axios.get(`http://localhost:8080/api/teachers?page=${page}&limit=10`);
+    const res = await axios.get(`http://localhost:8080/teachers?page=${page}&limit=10`);
+    console.log("Dữ liệu từ API:", res.data);
     setData(res.data.data);
     setPagination({ ...pagination, current: page, total: res.data.pagination.totalItems });
     setLoading(false);
@@ -34,7 +35,7 @@ const TeacherList = () => {
     },
     { 
         title: 'Vị trí công tác', 
-        dataIndex: 'teacherPositions', 
+        dataIndex: 'teacherPositionsId', 
         render: (pos) => pos.map(p => <Tag key={p._id}>{p.name}</Tag>) 
     },
     { title: 'Địa chỉ', dataIndex: ['userId', 'address'] },

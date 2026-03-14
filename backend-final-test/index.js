@@ -4,9 +4,11 @@ import dotenv from "dotenv";
 import UserRouter from "./routes/user.routes.js";
 import TeacherRouter from "./routes/teacher.routes.js";
 import TeacherPositionRouter from "./routes/teacherPosition.routes.js";
+import cors from 'cors';
 
 dotenv.config();
 const app = express();
+app.use(cors());
 app.use(express.json());
 const dbUri = process.env.DATABASE_URL || "";
 const port = process.env.PORT || 3000;

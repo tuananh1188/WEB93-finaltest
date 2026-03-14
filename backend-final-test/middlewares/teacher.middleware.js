@@ -7,7 +7,7 @@ export const validateTeacher = (req, res, next) => {
       identity,
       dob,
       degrees,
-      teacherPositions,
+      teacherPositionsId,
     } = req.body;
     if (!name) {
       return res.status(400).send({
@@ -45,7 +45,7 @@ export const validateTeacher = (req, res, next) => {
         message: "Email invalid !",
       });
     }
-    if (!Array.isArray(teacherPositions) || teacherPositions.lenght === 0) {
+    if (!Array.isArray(teacherPositionsId) || teacherPositionsId.lenght === 0) {
       return res.status(400).send({
         message: "degrees is required !",
       });

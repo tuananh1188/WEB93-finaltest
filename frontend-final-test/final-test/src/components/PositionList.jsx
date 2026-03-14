@@ -8,7 +8,7 @@ const PositionList = () => {
   const [form] = Form.useForm();
 
   const fetchPositions = async () => {
-    const res = await axios.get('http://localhost:8080/api/teacher-positions');
+    const res = await axios.get('http://localhost:8080/teacher-positions');
     setPositions(res.data.data);
   };
 
@@ -16,7 +16,7 @@ const PositionList = () => {
 
   const handleCreate = async (values) => {
     try {
-      await axios.post('http://localhost:8080/api/teacher-positions', values);
+      await axios.post('http://localhost:8080/teacher-positions', values);
       message.success("Tạo thành công!");
       setIsModalOpen(false);
       form.resetFields();
